@@ -169,3 +169,7 @@ timestamp,voltage_V,current_A
 ## 費用の目安
 
 S3・CloudFront ともに少量の利用であれば無料利用枠内〜月数円程度です。不要になったら `terraform destroy` してください。
+
+## Test Feature
+
+This change was made in the test-feature branch.
