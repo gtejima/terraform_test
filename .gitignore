@@ -1,5 +1,28 @@
+# Terraform working directory
 .terraform/
+
+# Terraform state
 *.tfstate
 *.tfstate.*
-terraform.tfvars
+
+# Terraform variable files
+*.tfvars
+*.tfvars.json
+
+# Environment / secrets
+.env
+.env.*
+
+# Python virtual environment
 .venv/
+
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Terraform CLI configuration
+.terraformrc
+terraform.rc
+
+# Keep example variable files
+!*.tfvars.example
