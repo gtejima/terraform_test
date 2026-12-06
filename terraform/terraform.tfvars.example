@@ -1,0 +1,5 @@
+aws_region   = "ap-northeast-1"
+project_name = "power-data-viewer"
+# サイトの閲覧を許可する IPv4 CIDR (必須)
+allowed_cidrs = ["203.0.113.10/32"]
+# aws_profile = "my-profile"

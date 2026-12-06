@@ -1,0 +1,30 @@
+// Terraform の templatefile() で許可 CIDR を埋め込んで生成される CloudFront Function
+var ALLOWED_CIDRS = ${allowed_cidrs_json};
+
+function ipToInt(ip) {
+  var p = ip.split(".");
+  if (p.length !== 4) return -1;
+  return ((parseInt(p[0], 10) * 256 + parseInt(p[1], 10)) * 256 + parseInt(p[2], 10)) * 256 + parseInt(p[3], 10);
+}
+
+var RULES = ALLOWED_CIDRS.map(function (cidr) {
+  var parts = cidr.split("/");
+  var bits = parts.length > 1 ? parseInt(parts[1], 10) : 32;
+  var mask = bits === 0 ? 0 : (0xffffffff << (32 - bits)) >>> 0;
+  return { net: (ipToInt(parts[0]) & mask) >>> 0, mask: mask };
+});
+
+function handler(event) {
+  var ip = ipToInt(event.viewer.ip);
+  for (var i = 0; i < RULES.length; i++) {
+    if (ip >= 0 && ((ip & RULES[i].mask) >>> 0) === RULES[i].net) {
+      return event.request;
+    }
+  }
+  return {
+    statusCode: 403,
+    statusDescription: "Forbidden",
+    headers: { "content-type": { value: "text/plain; charset=utf-8" } },
+    body: { encoding: "text", data: "403 Forbidden: access from this IP address is not allowed." },
+  };
+}
